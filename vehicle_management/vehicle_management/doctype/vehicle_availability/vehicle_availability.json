@@ -1,0 +1,251 @@
+{
+ "actions": [],
+ "autoname": "AV-.YYYY.-.#####",
+ "creation": "2025-09-16 12:14:30.207974",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_7mxd",
+  "chassis_number",
+  "column_break_rows",
+  "posting_date",
+  "vehicle_details_section",
+  "car_model",
+  "model_year",
+  "shape",
+  "auction_grade",
+  "column_break_oycr",
+  "color",
+  "mileage",
+  "engine_capacity_cc",
+  "description",
+  "amended_from",
+  "section_break_lyks",
+  "availability_status",
+  "port_location",
+  "column_break_duzk",
+  "shed_number",
+  "others_details",
+  "warehouse_address",
+  "showroom_address",
+  "ship_details",
+  "state_info_tab",
+  "state_info_section",
+  "status"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_7mxd",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "Today",
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Posting Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "vehicle_details_section",
+   "fieldtype": "Section Break",
+   "label": "Vehicle Details"
+  },
+  {
+   "fetch_from": "vehicle_chassis_number.model_year",
+   "fieldname": "model_year",
+   "fieldtype": "Int",
+   "label": "Model Year",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "vehicle_chassis_number.car_model",
+   "fieldname": "car_model",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Car Model",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "vehicle_chassis_number.shape",
+   "fieldname": "shape",
+   "fieldtype": "Data",
+   "label": "Shape",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "vehicle_chassis_number.auction_grade",
+   "fieldname": "auction_grade",
+   "fieldtype": "Data",
+   "label": "Auction Grade",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_oycr",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "vehicle_chassis_number.color",
+   "fieldname": "color",
+   "fieldtype": "Data",
+   "label": "Color",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "vehicle_chassis_number.mileage",
+   "fieldname": "mileage",
+   "fieldtype": "Data",
+   "label": "Mileage",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "vehicle_chassis_number.engine_capacity",
+   "fieldname": "engine_capacity_cc",
+   "fieldtype": "Data",
+   "label": "Engine Capacity (CC)",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "vehicle_chassis_number.description",
+   "fieldname": "description",
+   "fieldtype": "Text Editor",
+   "label": "Description",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Vehicle Availability",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "depends_on": "eval:doc.availability_status==\"Port\";\n",
+   "fieldname": "port_location",
+   "fieldtype": "Link",
+   "in_filter": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Port Location",
+   "options": "Port Location"
+  },
+  {
+   "depends_on": "eval:doc.availability_status==\"Onship\";\n",
+   "fieldname": "ship_details",
+   "fieldtype": "Small Text",
+   "label": "Ship Details"
+  },
+  {
+   "depends_on": "eval:doc.availability_status==\"Showroom\";\n",
+   "fieldname": "showroom_address",
+   "fieldtype": "Small Text",
+   "label": "Showroom Address"
+  },
+  {
+   "depends_on": "eval:doc.availability_status==\"Warehouse\";\n",
+   "fieldname": "warehouse_address",
+   "fieldtype": "Small Text",
+   "label": "Warehouse Address"
+  },
+  {
+   "depends_on": "eval:doc.availability_status==\"Other\";\n",
+   "fieldname": "others_details",
+   "fieldtype": "Small Text",
+   "label": "Others Details"
+  },
+  {
+   "depends_on": "eval:doc.availability_status == 'Port';",
+   "fieldname": "shed_number",
+   "fieldtype": "Small Text",
+   "label": "Shed Number"
+  },
+  {
+   "fieldname": "chassis_number",
+   "fieldtype": "Link",
+   "in_global_search": 1,
+   "in_list_view": 1,
+   "label": "Chassis Number",
+   "options": "Vehicle Entry",
+   "placeholder": "Select Chassis Number",
+   "reqd": 1
+  },
+  {
+   "fieldname": "availability_status",
+   "fieldtype": "Select",
+   "in_filter": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Availability Status",
+   "no_copy": 1,
+   "options": "\nPort\nOnship\nShowroom\nWarehouse\nOther",
+   "print_hide": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "state_info_tab",
+   "fieldtype": "Tab Break",
+   "hidden": 1,
+   "label": "State Info "
+  },
+  {
+   "fieldname": "state_info_section",
+   "fieldtype": "Section Break",
+   "label": "State Info"
+  },
+  {
+   "fetch_from": "chassis_number.status",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_filter": 1,
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "\nDraft\nTo Availability and To Price\nTo Price\nPending Price\nTo Availability\nPending Availability\nCompleted\nCancelled",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_rows",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_lyks",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_duzk",
+   "fieldtype": "Column Break"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2025-09-22 11:27:51.352757",
+ "modified_by": "Administrator",
+ "module": "Vehicle Management",
+ "name": "Vehicle Availability",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,0 +1,204 @@
+{
+ "actions": [],
+ "autoname": "field:chassis_number",
+ "creation": "2025-09-17 10:35:57.642805",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_wocd",
+  "chassis_number",
+  "car_model",
+  "model_year",
+  "shape",
+  "auction_grade",
+  "package",
+  "column_break_zpbz",
+  "color",
+  "mileage",
+  "cc",
+  "seat_capacity",
+  "country_of_origin",
+  "description",
+  "amended_from",
+  "state_info_tab",
+  "state_info_section",
+  "status"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_wocd",
+   "fieldtype": "Section Break",
+   "label": "Vehicle Entry Form"
+  },
+  {
+   "bold": 1,
+   "fieldname": "chassis_number",
+   "fieldtype": "Data",
+   "in_filter": 1,
+   "in_global_search": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Chassis Number",
+   "placeholder": "Enter Chassis Number",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "car_model",
+   "fieldtype": "Link",
+   "in_filter": 1,
+   "in_standard_filter": 1,
+   "label": "Car Model",
+   "options": "Car Model",
+   "placeholder": "Select Model",
+   "reqd": 1
+  },
+  {
+   "fieldname": "model_year",
+   "fieldtype": "Link",
+   "in_filter": 1,
+   "in_global_search": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Model Year",
+   "options": "Model Year",
+   "placeholder": "Select Year",
+   "reqd": 1
+  },
+  {
+   "default": "New",
+   "fieldname": "shape",
+   "fieldtype": "Select",
+   "in_filter": 1,
+   "in_standard_filter": 1,
+   "label": "Shape",
+   "options": "\nNew\nOld",
+   "placeholder": "New or Old"
+  },
+  {
+   "fieldname": "auction_grade",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Auction Grade",
+   "options": "Auction Grade"
+  },
+  {
+   "fieldname": "package",
+   "fieldtype": "Small Text",
+   "label": "Package",
+   "placeholder": "Type Package Details"
+  },
+  {
+   "fieldname": "column_break_zpbz",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "color",
+   "fieldtype": "Link",
+   "in_filter": 1,
+   "in_standard_filter": 1,
+   "label": "Color",
+   "options": "Color",
+   "placeholder": "Select Vehicle Color"
+  },
+  {
+   "fieldname": "mileage",
+   "fieldtype": "Data",
+   "label": "Mileage",
+   "placeholder": "e.g. 1000 km"
+  },
+  {
+   "default": "4",
+   "fieldname": "seat_capacity",
+   "fieldtype": "Select",
+   "label": "Seat Capacity",
+   "options": "2\n4\n6\n8\n10",
+   "placeholder": "Select Seat Capacity"
+  },
+  {
+   "fieldname": "country_of_origin",
+   "fieldtype": "Link",
+   "in_filter": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Country",
+   "options": "Country",
+   "placeholder": "Select Country of Origin"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Vehicle Entry",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "cc",
+   "fieldtype": "Data",
+   "label": "Engine Capacity",
+   "placeholder": "e.g. 1200 CC"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_filter": 1,
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "\nDraft\nTo Availability and To Price\nTo Price\nPending Availability\nTo Availability\nPending Price\nCompleted\nCancelled",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "state_info_section",
+   "fieldtype": "Section Break",
+   "label": "State Info"
+  },
+  {
+   "fieldname": "state_info_tab",
+   "fieldtype": "Tab Break",
+   "hidden": 1,
+   "label": "State Info ",
+   "print_hide": 1,
+   "report_hide": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2025-09-22 11:35:28.878235",
+ "modified_by": "Administrator",
+ "module": "Vehicle Management",
+ "name": "Vehicle Entry",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
