@@ -9,6 +9,7 @@
   "chassis_number",
   "availability_status",
   "availability_details",
+  "availability_id",
   "column_break_tejs",
   "posting_date",
   "car_model",
@@ -118,7 +119,6 @@
   {
    "allow_on_submit": 1,
    "bold": 1,
-   "columns": 7,
    "fieldname": "chassis_number",
    "fieldtype": "Link",
    "in_filter": 1,
@@ -126,11 +126,9 @@
    "in_list_view": 1,
    "in_standard_filter": 1,
    "label": "Chassis Number",
-   "max_height": "2px",
    "options": "Vehicle Entry",
    "placeholder": "Select Chassis Number",
-   "reqd": 1,
-   "width": "10px"
+   "reqd": 1
   },
   {
    "fieldname": "column_break_tejs",
@@ -210,7 +208,7 @@
    "in_filter": 1,
    "in_list_view": 1,
    "label": "Status",
-   "options": "\nDraft\nTo Availability and To Price\nTo Price\nPending Price\nTo Availability\nPending Availability\nCompleted\nCancelled",
+   "options": "\nDraft\nFinished\nDone\nNulled\nPrice Nulled\nTo Availability and To Price\nTo Price\nPending Price\nTo Availability\nPending Availability\nCompleted\nCancelled",
    "read_only": 1
   },
   {
@@ -241,13 +239,20 @@
   {
    "fieldname": "column_break_nmyh",
    "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "availability_id",
+   "fieldtype": "Link",
+   "label": "Availability ID",
+   "options": "Vehicle Availability",
+   "read_only": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-09-22 11:21:40.195528",
+ "modified": "2025-09-25 10:24:36.429216",
  "modified_by": "Administrator",
  "module": "Vehicle Management",
  "name": "Vehicle Price",

@@ -11,6 +11,13 @@ class VehicleEntry(Document):
         elif self.docstatus == 1:
             self.update_status_from_linked_docs()
 
+        
+        #frappe.rename_doc("Vehicle Entry", '555', '666')
+        
+        get_list_test= frappe.get_list('Vehicle Entry', pluck = 'name')
+
+        frappe.throw(get_list_test)
+
     def on_submit(self):
         self.status = "To Availability and To Price"
         self.update_status_from_linked_docs()
@@ -81,18 +88,20 @@ class VehicleEntry(Document):
 
         else:
             self.status = "To Availability and To Price"
-
-
+        
+        
 def update_vehicle_entry_status(doc):
     """Update Vehicle Entry status when linked docs change"""
-    if hasattr(doc, 'chassis_number') and doc.chassis_number:
-        # Check if Vehicle Entry is cancelled first
+    if hasattr(doc, 'chassis_number') and doc.chassis_number: # checks if chassis_number exists and is not None or empty
+
         vehicle_entry_doc = frappe.db.get_value("Vehicle Entry", 
             {"chassis_number": doc.chassis_number}, ["name", "docstatus"], as_dict=True)
         
         if vehicle_entry_doc:
+
             if vehicle_entry_doc.docstatus == 2:
                 update_related_docs_status(doc.chassis_number, "Cancelled")
+
             elif vehicle_entry_doc.docstatus == 1:
                 ve_doc = frappe.get_doc("Vehicle Entry", vehicle_entry_doc.name)
                 old_status = ve_doc.status
@@ -101,6 +110,7 @@ def update_vehicle_entry_status(doc):
                 if old_status != ve_doc.status:
                     ve_doc.db_set("status", ve_doc.status)
                     update_related_docs_status(doc.chassis_number, ve_doc.status)
+
                     frappe.db.commit()
 
 
@@ -117,7 +127,7 @@ def update_related_docs_status(chassis_number, new_status):
         SET status = %s 
         WHERE chassis_number = %s
     """, (new_status, chassis_number))
-    
+
     frappe.db.sql("""
         UPDATE `tabVehicle Entry` 
         SET status = %s 
